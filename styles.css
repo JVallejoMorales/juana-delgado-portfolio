@@ -358,6 +358,11 @@ h1 em {
   color: var(--muted);
 }
 
+.reel-copy strong {
+  color: var(--accent);
+  white-space: nowrap;
+}
+
 .reel-player .instagram-media {
   display: block;
   width: 100% !important;
@@ -375,8 +380,190 @@ h1 em {
   margin-bottom: .65rem;
 }
 
-.about {
+.services, .packages, .about {
   padding-block: var(--section-space);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(2.75rem, 7vw, 7rem);
+  align-items: center;
+}
+
+.section-label {
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.services h2 {
+  margin-top: .8rem;
+  text-wrap: balance;
+}
+
+.services em, .packages em {
+  color: var(--accent);
+}
+
+.service-list {
+  margin-top: 1.9rem;
+  counter-reset: services;
+}
+
+.service-list > div {
+  position: relative;
+  padding: 1.15rem 0 1.15rem 3.4rem;
+  border-top: 1px solid var(--line);
+  counter-increment: services;
+}
+
+.service-list > div:last-child {
+  padding-bottom: 0;
+}
+
+.service-list > div::before {
+  position: absolute;
+  top: 1.1rem;
+  left: 0;
+  content: counter(services, decimal-leading-zero);
+  font: italic 1.8rem/1 var(--serif);
+  color: var(--accent);
+}
+
+.service-list dt {
+  font-size: 1.13rem;
+  font-weight: 700;
+}
+
+.service-list dd {
+  max-width: 33rem;
+  margin-top: .3rem;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.campaign {
+  margin: 0;
+  max-width: 31rem;
+  justify-self: end;
+}
+
+.campaign img {
+  width: 93%;
+  aspect-ratio: 1.13;
+  object-fit: cover;
+  border-radius: .9rem;
+}
+
+.campaign figcaption {
+  position: relative;
+  margin: -3.5rem 0 0 12%;
+  background: var(--blush);
+  padding: clamp(1.45rem, 2.6vw, 2.3rem);
+  border-radius: .9rem;
+}
+
+.campaign h3 {
+  font-size: clamp(2.1rem, 3.3vw, 3.15rem);
+  line-height: 1.05;
+  margin: .7rem 0;
+  text-wrap: balance;
+}
+
+.campaign figcaption p:last-child {
+  text-wrap: pretty;
+}
+
+.packages {
+  background: var(--blush-light);
+  border-block: 1px solid var(--line);
+}
+
+.package-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
+  padding-block: clamp(1.8rem, 3vw, 2.7rem);
+  border-block: 1px solid var(--line-strong);
+}
+
+.package {
+  padding-inline: clamp(1.25rem, 2.5vw, 2.5rem);
+}
+
+.package:first-child {
+  padding-left: 0;
+}
+
+.package:last-child {
+  padding-right: 0;
+}
+
+.package + .package {
+  border-left: 1px solid var(--line-strong);
+}
+
+.package h3 {
+  font-size: clamp(2rem, 2.85vw, 2.6rem);
+  line-height: 1.1;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 .45rem;
+  margin: 1rem 0 1.4rem;
+  color: var(--muted);
+  font-size: .95rem;
+  font-weight: 500;
+}
+
+.price strong {
+  color: var(--accent);
+  font: 400 clamp(3.35rem, 4.8vw, 4.75rem)/1 var(--serif);
+  letter-spacing: -.02em;
+}
+
+.package ul {
+  margin: 0 0 1rem;
+  padding-left: 1.24rem;
+  font-weight: 600;
+}
+
+.package li + li {
+  margin-top: .3rem;
+}
+
+.package li::marker {
+  color: var(--accent);
+}
+
+.package > p:last-child {
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.package-inquiry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 1.85rem;
+}
+
+.package-inquiry p {
+  color: var(--muted);
+  max-width: 40rem;
+  text-wrap: pretty;
+}
+
+.package-inquiry .button {
+  flex-shrink: 0;
+  text-align: center;
 }
 
 .about-grid {
@@ -457,6 +644,60 @@ h1 em {
 }
 
 @media (max-width: 57rem) {
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 2.4rem;
+  }
+
+  .service-list dd {
+    max-width: 40rem;
+  }
+
+  .campaign {
+    display: flex;
+    align-items: center;
+    max-width: none;
+    justify-self: stretch;
+  }
+
+  .campaign img {
+    width: 48%;
+  }
+
+  .campaign figcaption {
+    margin: 0 0 0 -5%;
+  }
+
+  .package-grid {
+    grid-template-columns: 1fr;
+    padding-block: 0;
+  }
+
+  .package {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    padding: 1.65rem 0;
+    gap: .65rem 1.6rem;
+    align-content: start;
+  }
+
+  .package + .package {
+    border-left: 0;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .package header {
+    grid-row: span 2;
+  }
+
+  .package .price {
+    margin: .75rem 0 0;
+  }
+
+  .package ul {
+    margin: 0;
+  }
+
   .hero-grid {
     gap: 1.85rem;
   }
@@ -475,6 +716,22 @@ h1 em {
 }
 
 @media (max-width: 47rem) {
+  .header-row {
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .nav {
+    width: min(100%, 29rem);
+    justify-content: space-between;
+    gap: .5rem;
+  }
+
+  .package-inquiry {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
   .hero-grid, .about-grid {
     grid-template-columns: 1fr;
   }
@@ -499,6 +756,33 @@ h1 em {
   }
 }
 
+@media (max-width: 40rem) {
+  .service-list > div {
+    padding-left: 2.65rem;
+  }
+
+  .campaign, .package {
+    display: block;
+  }
+
+  .campaign img {
+    width: 95%;
+    aspect-ratio: 1.5;
+  }
+
+  .campaign figcaption {
+    margin: -2rem 0 0 5%;
+  }
+
+  .package .price {
+    margin: .7rem 0 1rem;
+  }
+
+  .package ul {
+    margin-bottom: .75rem;
+  }
+}
+
 @media (max-width: 34rem) {
   .header-row {
     gap: .35rem .5rem;
@@ -510,17 +794,17 @@ h1 em {
     line-height: 1.6;
   }
 
-  .nav {
-    gap: .4rem;
-  }
-
   .nav a:not(.button), .nav .button {
-    padding-inline: .38rem;
+    padding-inline: .1rem;
     font-size: .875rem;
   }
 
   .nav .button {
     padding-inline: .65rem;
+  }
+
+  .hero-actions {
+    gap: .7rem 1rem;
   }
 
   .location {
@@ -530,6 +814,28 @@ h1 em {
 
   .section-intro {
     margin-bottom: 1.45rem;
+  }
+}
+
+@media (max-width: 23rem) {
+  .nav a:not(.button), .nav .button {
+    font-size: .8125rem;
+    padding-inline: 0;
+  }
+
+  .nav .button {
+    border: none;
+  }
+
+  .location {
+    font-size: .78rem;
+    letter-spacing: .015em;
+    gap: .25rem;
+  }
+
+  .hero-actions .button {
+    font-size: .875rem;
+    padding-inline: .6rem;
   }
 }
 
